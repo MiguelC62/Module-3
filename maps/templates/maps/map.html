@@ -1,0 +1,15 @@
+{% extends "maps/base.html" %}
+{% load static %}
+{% block title %}Mapa - Tipologías y Capitales{% endblock %}
+
+{% block content %}
+<div id="controls" style="padding:8px;">
+  <label for="layerSelect">Seleccionar capa:</label>
+  <select id="layerSelect">
+    <option value="typology">Tipología (polígonos)</option>
+    <option value="capitals">Capitales (marcadores)</option>
+  </select>
+</div>
+
+<div id="map" style="width:100%; height:80vh;"></div>
+{% endblock %}

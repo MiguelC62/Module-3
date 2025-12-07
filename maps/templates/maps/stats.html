@@ -1,0 +1,27 @@
+{% extends "maps/base.html" %}
+{% block content %}
+<h2>Estadísticas por Tipología (tp_local)</h2>
+
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Tipología</th>
+      <th>Cantidad de features</th>
+      <th>AOD promedio</th>
+      <th>Albedo promedio</th>
+      <th>Nubosidad promedio</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for tp, s in stats.items %}
+    <tr>
+      <td>{{ tp }}</td>
+      <td>{{ s.count }}</td>
+      <td>{{ s.avg_aod|floatformat:3 }}</td>
+      <td>{{ s.avg_albedo|floatformat:3 }}</td>
+      <td>{{ s.avg_cloud|floatformat:3 }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

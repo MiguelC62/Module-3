@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{% block title %}Mapa Tipologías{% endblock %}</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="{% static 'maps/css/styles.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header>
+    <h1>Mapa de Tipologías - Argentina</h1>
+  </header>
+
+  <nav style="margin-bottom: 1rem;">
+    <a href="{% url 'map' %}">Mapa</a> |
+    <a href="{% url 'stats' %}">Estadísticas</a>
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="{% static 'maps/js/map.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
